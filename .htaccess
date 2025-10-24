@@ -1,0 +1,21 @@
+php_value upload_max_filesize 7G
+php_value post_max_size 8G
+php_value memory_limit 16G
+php_value max_execution_time 1800
+php_value max_input_time 1800
+
+# Enable URL Rewriting
+RewriteEngine On
+
+# Redirect .php URLs to non-.php URLs (e.g., /login.php to /login)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.]+)\.php [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# Add .php extension internally if file exists
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# Handle index.php as directory index
+DirectoryIndex index.php index.html
